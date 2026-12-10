@@ -7,10 +7,32 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>학생영화 촬영 환경</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="field.css">
+  <link rel="stylesheet" href="money.css">
+  <link rel="stylesheet" href="reviews.css">
   <script src="article.js" defer></script>
   <script src="guidelines.js" defer></script>
+  <script src="field-data.js" defer></script>
+  <script src="field.js" defer></script>
+  <script src="money.js" defer></script>
+  <script src="reviews.js" defer></script>
 </head>
 <body>
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none">
+    <defs>
+      <filter id="gradient-point-texture" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="1" seed="37" stitchTiles="stitch" result="noise"/>
+        <feColorMatrix in="noise" type="saturate" values="0"/>
+        <feComponentTransfer result="points">
+          <feFuncR type="discrete" tableValues=".35 .65"/>
+          <feFuncG type="discrete" tableValues=".35 .65"/>
+          <feFuncB type="discrete" tableValues=".35 .65"/>
+          <feFuncA type="linear" slope="0" intercept="1"/>
+        </feComponentTransfer>
+        <feBlend in="points" in2="SourceGraphic" mode="soft-light"/>
+      </filter>
+    </defs>
+  </svg>
   <main aria-label="학생영화 촬영 환경 기사">
     <section class="sequence dark" aria-label="동방예대 사건">
       <div class="stage">
@@ -27,8 +49,8 @@
     <div class="gradient" aria-hidden="true"></div>
     <section class="sequence light" aria-label="촬영 이후 귀가의 위험">
       <div class="stage">
-        <p>정확한 사건의 경위가 밝혀지지 않았음에도 학생들은 새벽에 귀가하다가 졸음운전을 한  것 아닌가하고 추측했다. 고된 촬영이 끝난 이후에 귀가하는 촬영에서 이런 위협을 느끼는 것이 허다하기 때문이다.</p>
-        <p><strong>“200키로로 달리는 퇴근 차량을 타고 생명의 위협을 느꼈다”</strong></p>
+        <p>정확한 사건의 경위가 밝혀지지 않았음에도 학생들은 새벽에 귀가하다가 졸음운전을 한 것 아닌가 하고 추측했다. 고된 촬영이 끝난 이후에 귀가하는 촬영에서 이런 위협을 느끼는 것이 허다하기 때문이다.</p>
+        <p><strong>“200킬로로 달리는 퇴근 차량을 타고 생명의 위협을 느꼈다”</strong></p>
         <p><strong>“운전하다가 졸음이 너무 쏟아져서 ‘이러다 진짜 죽겠다’ 생각해 쉬었다가 간 적이 있다.”</strong></p>
         <p>지금까지 모두 이런 위험에 노출되어 있지만, ‘학생 영화는 다 그렇게 촬영하니까’ 하며 당연하게 생각하고 넘어갔던 부분들이었다. 이번 사고를 계기로 더 이상 지나칠 수 없어 나선 사람들이 있었다.</p>
       </div>
@@ -37,13 +59,13 @@
       <div class="guidelines-stage">
         <div class="guidelines-copy-window">
           <div class="guidelines-copy">
-            <p>2026년 9월 14일, sns에 한 게시물이 올라온다.</p>
+            <p>2026년 9월 14일, SNS에 한 게시물이 올라온다.</p>
             <p>국민대학교 영화전공에서 내놓은 촬영현장 필수 지침이었다.</p>
-            <p>하루 촬영시간 16시간 제한,</p>
-            <p>연속 수면시간 6시간 보장,</p>
-            <p>식사시간 보장 등</p>
-            <p>학생 영화 현장의 안전을 위해 지켜야할 최소한의 기준들이 담겨있었다.</p>
-            <p>이는 sns에서 크게 화제가 되었다.</p>
+            <p>하루 촬영 시간 16시간 제한,</p>
+            <p>연속 수면 시간 6시간 보장,</p>
+            <p>식사 시간 보장 등</p>
+            <p>학생 영화 현장의 안전을 위해 지켜야 할 최소한의 기준들이 담겨있었다.</p>
+            <p>이는 SNS에서 크게 화제가 되었다.</p>
           </div>
         </div>
         <div class="post-stack">
@@ -58,14 +80,14 @@
           <div class="guidelines-carousel" tabindex="0" aria-label="지침 이미지. 좌우 방향키 또는 옆으로 밀어서 넘기기">
             <div class="guideline-slide" role="group" aria-label="1 / 5">
               <div class="guideline-document" style="aspect-ratio: 1206 / 1507">
-                <img src="assets/guideline-1.png" alt="지침 1. 총 촬영시간은 16시간을 초과할 수 없다. 모든 스태프에게 최소 6시간의 연속된 수면시간을 보장한다." width="1206" height="1507">
+                <img src="assets/guideline-1.png" alt="지침 1. 총 촬영 시간은 16시간을 초과할 수 없다. 모든 스태프에게 최소 6시간의 연속된 수면 시간을 보장한다." width="1206" height="1507">
                 <span class="marker marker-hours" data-step="2" aria-hidden="true"></span>
                 <span class="marker marker-sleep" data-step="3" aria-hidden="true"></span>
               </div>
             </div>
             <div class="guideline-slide" role="group" aria-label="2 / 5">
               <div class="guideline-document" style="aspect-ratio: 1206 / 1512">
-                <img src="assets/guideline-2.png" alt="지침 2. 식사를 반드시 제공하며 식사시간을 삭제하거나 임의로 축소할 수 없다. 중식과 석식의 최소 식사시간은 30분이다. 새벽촬영과 운전자 안전 지침." width="1206" height="1512">
+                <img src="assets/guideline-2.png" alt="지침 2. 식사를 반드시 제공하며 식사 시간을 삭제하거나 임의로 축소할 수 없다. 중식과 석식의 최소 식사 시간은 30분이다. 새벽촬영과 운전자 안전 지침." width="1206" height="1512">
                 <span class="marker marker-meal-one" data-step="4" aria-hidden="true"></span>
                 <span class="marker marker-meal-two" data-step="4" aria-hidden="true"></span>
               </div>
@@ -100,10 +122,138 @@
     </section>
     <section class="report-body" aria-label="지침과 촬영 현장 사이">
       <p>너무나 당연하게 지켜져야 할 부분들이었음에도 사람들은 말한다.</p>
-      <blockquote><strong>“원칙을 만든 것 자체가 의미있지만<br>현실성 없다.”</strong></blockquote>
+      <blockquote><strong>“원칙을 만든 것 자체는 의미 있지만<br>현실성 없다.”</strong></blockquote>
     </section>
+    <div class="gradient gradient-to-dark" aria-hidden="true"></div>
     <section class="next-question">
-      <h2>도대체 학생 촬영 현장이 어떻길래 이럴까?</h2>
+      <h2>도대체 영화 현장이 어떻길래 이럴까?</h2>
+    </section>
+
+    <section id="field-story" class="field-story" aria-label="촬영 현장과 두 스태프의 일과">
+      <div class="field-stage">
+        <p class="field-intro" hidden></p>
+        <div class="field-panorama">
+          <svg class="field-svg" viewBox="0 0 1600 650" role="img" aria-labelledby="field-title field-description">
+            <title id="field-title">학생영화 촬영 현장</title>
+            <desc id="field-description">배우를 둘러싼 촬영팀. 떨어지는 조명 아래의 조명감독, 지친 연출감독, 더위에 어지러운 음향 담당. 오른쪽에는 주저앉은 미술감독과 편집팀, 시민에게 양해를 구하는 제작팀, 퇴근길 운전자가 있다.</desc>
+            <defs>
+              <g id="field-person"><circle cy="-52" r="16" fill="currentColor"/><path d="M-18-22Q0-35 18-22L24 32H-24Z" fill="currentColor"/><path d="M-12 27L-19 77M12 27L20 77M-18-15L-35 25M18-15L35 25" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/></g>
+              <g id="field-slumped"><circle cx="-8" cy="-26" r="17" fill="currentColor"/><path d="M-22-3Q0-11 15 18L24 45H-18L-30 16Z" fill="currentColor"/><path d="M-12 38L18 61 61 61M8 34L37 47 68 47M-22 8L-34 41-43 58M8 10L20 32 42 37" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/></g>
+              <g id="field-camera" fill="currentColor"><rect x="-25" y="-15" width="43" height="30" rx="4"/><path d="M18-8L37-19V19L18 8Z"/><circle cx="-14" cy="-27" r="10"/><circle cx="8" cy="-27" r="10"/><path d="M-4 15L-22 65H-15L0 28 15 65H23L4 15Z"/></g>
+            </defs>
+            <g class="field-world" fill="none" stroke="#eee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="285" cy="325" rx="220" ry="195" stroke="#555" stroke-dasharray="7 12"/>
+              <g transform="translate(285 310)"><use href="#field-person"/><path d="M-45 96H45" stroke="#888"/><text y="132">배우</text></g>
+              <g class="field-character field-lighting" data-role="lighting" transform="translate(438 267)"><path d="M-40-205L8-184-4-155-52-176Z" fill="#aaa"/><path d="M-16-223L-20-208M12-218L6-199" stroke-dasharray="4 7"/><image href="assets/character-lighting.png" x="-114" y="-188" width="228" height="288" preserveAspectRatio="xMidYMid meet"/><text y="134">조명</text></g>
+              <g class="field-character field-director" data-role="director" transform="translate(110 475)"><image href="assets/character-director.png" x="-108" y="-188" width="216" height="288" preserveAspectRatio="xMidYMid meet"/><text y="134">연출</text></g>
+              <g class="field-character field-sound" data-role="sound" transform="translate(130 205)"><path d="M-20-190q-12-16 0-28M6-198q-12-16 0-28M32-190q-12-16 0-28" stroke="#aaa"/><image href="assets/character-sound.png" x="-126" y="-200" width="252" height="300" preserveAspectRatio="xMidYMid meet"/><text y="134">음향</text></g>
+              <g transform="translate(345 470)"><use href="#field-camera"/><text y="105">촬영</text></g>
+              <g class="field-character field-art" data-role="art" transform="translate(720 380)"><image href="assets/character-art.png" x="-132" y="-224" width="264" height="324" preserveAspectRatio="xMidYMid meet"/><text y="134">미술</text></g>
+              <g class="field-character field-editor" data-role="editor" transform="translate(920 380)"><image href="assets/character-editor.png" x="-132" y="-224" width="264" height="324" preserveAspectRatio="xMidYMid meet"/><text y="134">편집</text></g>
+              <g class="field-character field-production" data-role="production" transform="translate(1260 345)"><image href="assets/character-production.png" x="-108" y="-188" width="216" height="288" preserveAspectRatio="xMidYMid meet"/><text y="134">제작</text></g>
+              <g class="field-citizen" transform="translate(1130 350)"><use href="#field-person"/><path d="M-24-16L-64-40" stroke-width="10"/><path d="M-53-128H59V-73H10L-7-55V-73H-53Z" fill="#111"/><text x="4" y="-91" class="field-swear">#!%!</text><text y="145">시민</text></g>
+              <g class="field-commute" transform="translate(1470 365)"><path d="M-77 50V-9L-47-46H45L75-9V50Z" fill="#161616"/><path d="M-60-8H57M-36-37V-8M-74 28H73"/><circle cx="15" cy="-24" r="10" fill="#eee"/><path d="M1-9Q15-22 30-9" fill="#eee"/><circle cx="25" cy="1" r="13"/><circle cx="-53" cy="51" r="13" fill="#eee"/><circle cx="53" cy="51" r="13" fill="#eee"/><path d="M-90 86H90M-85 112H-50M-16 112H18M52 112H87" stroke="#777"/><text y="150">퇴근길 운전</text></g>
+            </g>
+          </svg>
+        </div>
+        <div class="field-clock" hidden>
+          <h3 class="field-day"></h3>
+          <p class="clock-event" hidden></p>
+          <svg class="clock-face" viewBox="-110 -110 820 820" role="img" aria-label="0시부터 24시까지 표시하는 일과 그래프"></svg>
+        </div>
+        <div class="field-portrait" hidden aria-hidden="true"><img src="assets/character-art.png" alt=""></div>
+        <div class="field-dialogue" hidden>
+          <h3 class="field-speaker"></h3>
+          <div class="field-dialogue-scroll"><p class="field-dialogue-text"></p><canvas class="field-pixel-text" hidden aria-hidden="true"></canvas><span class="field-next-arrow" aria-hidden="true"></span></div>
+        </div>
+        <div class="field-accessible"></div>
+      </div>
+    </section>
+    <section class="money-intro" aria-labelledby="money-heading">
+      <h2 id="money-heading">첫번째, 돈과 시간</h2>
+      <p class="money-large money-quote">“사람이 제일 쌉니다, 여긴”</p>
+      <p>학생들은 영화를 촬영하면서 가장 부담되는 조건을 돈이라고 설명한다. 돈을 전혀 지원받지 못하는 상황에서 알바를 병행하며 모은 사비로 프로젝트를 진행한다.</p>
+      <p class="money-student-quote">“다들 휴학을 하고 알바를 하고 다시 찍고를 반복한다. 돈 많은 사람들은 도움을 구하면 되지만 모두가 그렇지 않기 때문에 사정이 어려운 사람들은 악착같이 산다. 돈 벌고 하면서.”</p>
+      <p class="money-large money-cost-question">영화 촬영 하루에 드는 돈은 과연 얼마일까?</p>
+    </section>
+    <section class="money-story" aria-label="촬영 비용과 노동 시간">
+      <div class="money-stage">
+        <div class="receipt-stack">
+          <div class="receipt-back receipt-back-three" aria-hidden="true"></div>
+          <div class="receipt-back receipt-back-two" aria-hidden="true"></div>
+          <article class="receipt" aria-label="학생 영화 촬영 비용 영수증">
+            <h3 data-print>촬영 하루에 드는 돈</h3>
+            <div class="receipt-business">
+              <p data-print>[학생 영화 촬영]</p>
+              <p data-print>123-45-67890 TEL: 123-123-4567 <span>김땡땡</span></p>
+              <p data-print>문화도 진흥시 영화구 학생로 123 1층</p>
+            </div>
+            <table>
+              <thead><tr data-print><th scope="col">상품명</th><th scope="col">단가</th><th scope="col">수량</th><th scope="col">금액</th></tr></thead>
+              <tbody>
+                <tr class="receipt-staff" data-print><th scope="row">스태프</th><td>0</td><td>8</td><td>0</td></tr>
+                <tr data-print><th scope="row">같은 학교 배우</th><td>0</td><td>2</td><td>0</td></tr>
+                <tr data-print><th scope="row">로케이션</th><td>800,000</td><td>1일</td><td>800,000</td></tr>
+                <tr data-print><th scope="row">촬영 장비 렌탈</th><td>90,000</td><td>1일</td><td>90,000</td></tr>
+                <tr data-print><th scope="row">오디오 장비 렌탈</th><td>20,000</td><td>1일</td><td>20,000</td></tr>
+                <tr data-print><th scope="row">식사</th><td>6,000</td><td>30</td><td>180,000</td></tr>
+              </tbody>
+            </table>
+            <div class="receipt-total" data-print><strong>결제 금액</strong><strong class="receipt-amount">1,090,000원</strong></div>
+          </article>
+        </div>
+        <div class="money-explanation">
+          <div class="money-copy">
+          <p>하루의 촬영만으로 백만 원 이상이 드는 경우가 허다하다.</p>
+          <p>하지만 보통 촬영은 1회차에서 끝나지 않는다. 촬영이 길어지면 길어질수록 드는 돈은 배로 늘어난다.</p>
+          <p>그렇기 때문에 촬영 일정을 여유롭게 잡거나, 하루를 추가로 촬영하기가 쉽지 않다. 따라서 일정이 밀렸을 때 하루를 추가하기보다, 이미 확보한 시간 안에서 최대한 촬영을 끝내려 하게 된다. 추가 지출에는 한계가 있지만, 학생들의 작업 시간은 상대적으로 늘리기 쉽다.</p>
+          <p class="money-large money-quote">“무조건 사람보다 장비가 중요하죠. 사람이 제일 밑이죠, 여기서는.”</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="review-intro" aria-label="돈과 마감 기한">
+      <p class="review-intro-quote">“학생영화 현장에 적용하는 것은 실질적으로 불가능하다고 생각한다. 학생영화는 저예산과 매우 촉박한 시간이 주어지기 때문이다.”</p>
+      <p>돈에 더해 마감 기한도 큰 원인이다. 국민대 영화전공 촬영 필수 지침 중 여러 내용이 이 돈과 시간이 부족하다는 이유로 현실적으로 적용이 불가능하다고 보인다고 말한다. 어떤 조항들이 왜 불가능한 것인지 학생들의 이야기를 들어보았다.</p>
+    </section>
+    <div class="gradient gradient-to-dark" aria-hidden="true"></div>
+    <section class="clause-reviews" aria-label="촬영 필수 지침에 대한 학생들의 리뷰">
+      <div class="review-layout">
+        <div class="review-doc-column">
+          <div class="review-doc-frame">
+            <svg class="review-doc" viewBox="0 0 1206 1510" role="img" aria-label="국민대 촬영현장 필수 지침 1">
+              <g class="review-doc-content"><image class="review-doc-image" href="assets/guideline-1.png" width="1206" height="1510"/><g class="review-marks"></g></g>
+            </svg>
+          </div>
+          <nav class="review-doc-nav" aria-label="국민대 지침 페이지">
+            <button type="button" class="review-doc-prev" aria-label="이전 지침">←</button><span class="review-doc-page">1 / 5</span><button type="button" class="review-doc-next" aria-label="다음 지침">→</button>
+          </nav>
+        </div>
+        <div class="review-right">
+          <div class="review-list"></div>
+          <div class="review-detail" hidden>
+            <div class="review-character"></div>
+            <div class="review-dialogue" tabindex="-1">
+              <h3 class="review-speaker"></h3><p class="review-dialogue-text"></p>
+              <div class="review-dialogue-nav"><button type="button" class="review-dialogue-next" aria-label="다음 대사"><span class="field-next-arrow" aria-hidden="true"></span></button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="gradient" aria-hidden="true"></div>
+    <section class="money-intro structure-intro" aria-labelledby="structure-heading">
+      <h2 id="structure-heading">두번째, 현장의 구조</h2>
+      <p class="money-large money-quote">“우리는 언제나 일손이 부족해요.”</p>
+      <p>○학교의 1학년 현장은 보통 수업 과제를 위한 촬영이다. 그렇다 보니 3~5명의 소수 인원으로 일을 진행하게 된다. 인원이 부족해 대부분 작업을 겸업으로 진행한다.</p>
+      <p>그렇게 되면 한 작품 안에서 여러 역할을 맡게 되는 구조이다. 그리고 만약 한 사람이 빠지면 그 빈자리는 커지고 그것을 부담할 사람은 없다. 이러한 문제로 인해서 ‘쉬겠습니다’, ‘먼저 들어가 볼게요’ 한마디 하는 것은 쉽지 않다.</p>
+      <p class="money-large money-quote structure-body-quote">“쉬겠다고 말하지 못하는 건 나만 힘든 게 아니기 때문이에요. 다른 팀원들도 다 고생하고 있는데 나만 빠지겠다고 말하는 것은 인간 된 도리가 아니죠.”</p>
+      <p class="money-large money-quote structure-body-quote structure-gap-after">“그 많은 사람들이 다 서로의 품앗이를 하면서 현장이 굴러가요. 그래도 항상 부족하죠”</p>
+      <p class="money-large money-quote">“함께 작업하는 사람들은 인맥으로 이어져요. 다른 학교여도 아는 사람의 아는 사람 이런 식이죠.”</p>
+      <p>△학교는 한 학년당 20명대인 소수과인 상황에서 2개월에 한 번 각자 작품을 제작해야 한다. 그러다 보니 서로의 작품에 번갈아 스태프로 참여하게 된다. 촬영이 끝나더라도 계속해서 다음 작업이 기다리는 구조가 된다.</p>
+      <p>영화과의 작업을 함께하는 사람들은 보통 동기, 친구, 아는 사람 등 인맥으로 이루어진다. 공통적으로 서로의 촬영을 도와주는 관계로 현장이 돌아간다. 그런 관계가 작업 참여에 큰 영향을 준다고 답했다. 도움을 받으면 돌려줘야 한다고 느끼고 그것이 의무가 되기도 한다. 보답해야 한다는 부담, 다음 작업에 대한 생각과 평판의 중요성이 점점 더 쉴 수 없는 분위기의 현장으로 만든다. 다른 사람의 도움을 받았거나 받아야 한다는 점은 작업에 참여하는 데 있어서도 영향을 준다.</p>
+      <p class="money-large money-quote structure-body-quote structure-gap-after">“실현 가능할지 모르겠지만 ‘내가 너 거에 꼭 간다’ 이런 이야기를 많이 들어 봤어요. 그런 의미에서 많이 촬영 안 간 사람이 자기 작품 참여 의사를 물어보면 좀 어이없을 것 같긴 하네요.”</p>
+      <p>이러한 점을 알고 지침 위반 시 조항을 보면 다르게 보인다.</p>
     </section>
   </main>
 </body>

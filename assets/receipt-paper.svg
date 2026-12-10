@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="620" viewBox="0 0 430 620">
+  <defs>
+    <filter id="fibres" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".92" numOctaves="3" seed="17" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".13"/></feComponentTransfer>
+    </filter>
+    <filter id="wrinkles" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".012 .035" numOctaves="3" seed="9" stitchTiles="stitch"/>
+      <feDiffuseLighting surfaceScale="2.5" diffuseConstant="1" lighting-color="#fff"><feDistantLight azimuth="225" elevation="50"/></feDiffuseLighting>
+      <feComponentTransfer><feFuncA type="linear" slope=".12"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <path fill="#888" filter="url(#wrinkles)" d="M0 0h430v620H0z"/>
+  <path fill="#888" filter="url(#fibres)" d="M0 0h430v620H0z"/>
+</svg>
