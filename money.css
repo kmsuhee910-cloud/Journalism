@@ -1,0 +1,110 @@
+.money-intro {
+  width: min(640px, 86%);
+  margin: -18vh auto 0;
+  padding: 4vh 0 8vh;
+  position: relative;
+  z-index: 1;
+  background: #fff;
+  color: #111;
+  text-align: center;
+}
+.money-intro h2 { margin: 0 0 1em; font-size: clamp(22px, 1.7vw, 26px); font-weight: 900; font-synthesis: weight; -webkit-text-stroke: .4px currentColor; }
+.money-intro p, .money-explanation p {
+  font-size: clamp(1.0625rem, 1.5vw, 1.4375rem);
+  line-height: 1.85;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  margin: 0 0 2.2em;
+}
+.money-intro .money-large, .money-explanation .money-large {
+  font-size: clamp(21px, 1.65vw, 25px);
+  font-weight: 700;
+  font-synthesis: weight;
+  line-height: 1.6;
+}
+.money-intro > p:not(.money-large) { margin-bottom: 0; }
+.money-intro .money-student-quote { margin-top: 1.1em; }
+.money-intro .money-cost-question { margin: 32vh 0 0; }
+.money-intro .money-question-ready { opacity: var(--cost-question-opacity, 0); }
+.money-intro .money-quote, .money-explanation .money-quote { font-size: clamp(20px, 1.58vw, 24px); }
+.money-intro .money-quote { margin-bottom: .65em; }
+.structure-intro { margin: 0 auto; padding: 4vh 0 12vh; }
+.money-intro.structure-intro h2 { margin-bottom: 2em; }
+.money-intro.structure-intro > p { margin-bottom: 1.8em; }
+.money-intro.structure-intro > .money-quote { margin-bottom: 1.4em; }
+.money-intro.structure-intro > .structure-body-quote { font-size: clamp(1.0625rem, 1.5vw, 1.4375rem); }
+.money-intro.structure-intro > .structure-gap-after { margin-bottom: clamp(90px, 14vh, 150px); }
+.money-story { background: #fff; color: #111; }
+.money-stage { padding: 50px 0 100px; }
+.receipt-stack { position: relative; width: 430px; max-width: 88vw; margin: auto; isolation: isolate; filter: drop-shadow(0 22px 24px #00000026) drop-shadow(0 5px 7px #00000029) drop-shadow(0 0 1px #00000040); }
+.receipt, .receipt-back {
+  background-color: #fafaf8;
+  background-image:
+    url("assets/receipt-paper.svg"),
+    linear-gradient(173deg, transparent 0% 31%, #00000006 33%, #ffffffb3 33.5%, transparent 35%),
+    linear-gradient(184deg, transparent 0% 65%, #0000000d 67%, #ffffffcc 67.6%, transparent 70%),
+    linear-gradient(82deg, transparent 0% 72%, #00000007 74%, #ffffff99 75%, transparent 79%);
+  box-shadow: inset 0 0 24px #00000005;
+}
+.receipt {
+  position: relative;
+  z-index: 3;
+  padding: 38px 22px 32px;
+  font-family: "Gulim", "굴림", "AppleGothic", sans-serif;
+  font-size: 13px;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+}
+.receipt h3 {
+  margin: 0 0 28px;
+  font: 800 26px/1.4 "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-synthesis: weight;
+  text-align: center;
+}
+.receipt p { margin: 0; }
+.receipt-business { border-block: 1px dashed #555; padding: 10px 0; }
+.receipt-business span { float: right; }
+.receipt table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 14px; font-family: inherit; font-size: 15px; }
+.receipt th, .receipt td { padding: 9px 2px; text-align: right; font-weight: 400; white-space: nowrap; }
+.receipt th:first-child { width: 38%; text-align: left; }
+.receipt th:nth-child(2) { width: 22%; }
+.receipt th:nth-child(3) { width: 18%; }
+.receipt th:nth-child(4) { width: 22%; }
+.receipt thead { border-bottom: 1px dashed #555; }
+.receipt-total { display: flex; justify-content: space-between; gap: 10px; border-block: 2px dashed #333; padding: 16px 0; font: 800 24px/1.4 "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-synthesis: weight; }
+.receipt .receipt-example { margin-top: 18px; font-size: 10px; color: #555; }
+.receipt-back { display: none; position: absolute; inset: 0; box-shadow: 0 2px 5px #0003; border: 1px solid #00000012; }
+.money-explanation { width: min(640px, 86%); margin: 90px auto 0; }
+.money-ready .money-stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; overflow: hidden; }
+.money-ready .receipt-stack {
+  position: absolute; margin: 0; max-width: none;
+  left: var(--receipt-x, 50%); top: var(--receipt-y, 50%);
+  transform: translate(-50%, -50%) scale(var(--receipt-scale, 1));
+  transform-origin: center;
+}
+.money-ready .receipt { clip-path: inset(0 0 var(--paper-hidden, 0%) 0); }
+.money-ready [data-print] { clip-path: inset(0 var(--ink-hidden, 0%) 0 0); }
+.money-ready .receipt-back { display: block; opacity: var(--sheet-opacity, 0); transform: translate(var(--sheet-x, 0px), var(--sheet-y, 0px)) rotate(var(--sheet-angle, 0deg)) scale(var(--sheet-scale, 1)); transition: transform 160ms ease-out, opacity 120ms linear; }
+.receipt-back-two { z-index: 4; }
+.receipt-back-three { z-index: 5; }
+.money-ready .receipt-copy { clip-path: none; }
+.money-ready .receipt-copy [data-print] { clip-path: none; }
+.money-ready .money-explanation { position: absolute; left: 52%; top: 8%; height: 84%; width: 42%; max-width: 640px; margin: 0; overflow: hidden; }
+.money-copy { transform: translateY(var(--copy-shift, 0px)); transition: transform 180ms ease-out; }
+.money-explanation p, .money-explanation .money-large, .money-explanation .money-quote { font-size: clamp(1.0625rem, 1.5vw, 1.4375rem); line-height: 1.8; }
+.money-ready .money-explanation p { margin: 0 0 1.1em; display: none; opacity: var(--paragraph-opacity, 0); }
+.money-ready .money-explanation p:last-child { margin-bottom: 0; }
+.money-ready .money-explanation p.is-current { display: block; }
+.receipt-staff { background: rgb(187 24 24 / var(--staff-emphasis, 0)); color: var(--staff-color, #111); }
+.receipt-total { color: var(--total-color, #111); }
+.receipt-staff th, .receipt-staff td { font-weight: var(--staff-weight, 400); }
+.receipt-amount { transform: scale(var(--amount-scale, 1)); transform-origin: right center; }
+@media (max-width: 760px) {
+  .money-ready .money-explanation { left: 7%; top: 50%; height: 45%; width: 86%; max-width: none; }
+  .money-explanation p, .money-explanation .money-large, .money-explanation .money-quote { font-size: 1.0625rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .money-ready .receipt-back { transition: none; }
+  .money-copy { transition: none; }
+}

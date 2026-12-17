@@ -1,0 +1,120 @@
+.delay-section { position: relative; background: #fff; color: #111; padding-bottom: 5vh; }
+.delay-chat-stage { padding: 5vh 0; }
+.delay-chat-stage h2 { margin: 0 0 3vh; text-align: center; font-size: clamp(22px, 1.7vw, 26px); font-weight: 900; font-synthesis: weight; -webkit-text-stroke: .4px currentColor; }
+.delay-chat-window { width: min(570px, 90%); margin: auto; background: #d3d3d3; border: 1px solid #ddd; border-radius: 16px; overflow: hidden; box-shadow: 0 14px 45px #0000001c, 0 3px 10px #00000020; font-family: "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+.delay-chat-header { position: relative; display: flex; align-items: center; gap: 14px; min-height: 88px; padding: 22px 20px 13px; }
+.delay-window-controls { position: absolute; top: 3px; right: 12px; color: #666; font-size: 14px; letter-spacing: 5px; }
+.delay-room-avatar, .delay-avatar { flex: none; width: 40px; height: 40px; border-radius: 13px; background: #f5f5f5; object-fit: cover; }
+.delay-chat-header h3 { margin: 0; font-size: 18px; font-weight: 600; }
+.delay-room-menu { margin-left: auto; color: #555; font-size: 20px; }
+.delay-chat-viewport { padding: 8px 18px 22px; }
+.delay-messages { position: relative; margin: 0; padding: 0; list-style: none; }
+.delay-message { display: flex; gap: 10px; margin-bottom: 18px; align-items: flex-start; }
+.delay-message:last-child { margin-bottom: 0; }
+.delay-message-content { max-width: 81%; min-width: 0; }
+.delay-sender { margin: 0 0 6px; color: #333; font-size: 13px; line-height: 1.4; }
+.delay-bubble { position: relative; padding: 11px 13px; border-radius: 5px; background: #fff; box-shadow: 0 2px 3px #00000012; font-size: 15px; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+.delay-bubble::before { content: ''; position: absolute; left: -7px; top: 10px; border-top: 0 solid transparent; border-bottom: 9px solid transparent; border-right: 9px solid #fff; }
+.delay-bubble p { margin: 0 0 .9em; }
+.delay-bubble p:last-child { margin-bottom: 0; }
+.delay-bubble mark { color: inherit; background: linear-gradient(transparent 35%, #bcbcbc 35%, #bcbcbc 93%, transparent 93%); padding: 0 2px; }
+.delay-emoji { filter: grayscale(1); }
+.delay-message-mine { justify-content: flex-end; }
+.delay-message-mine .delay-sender { text-align: right; }
+.delay-message-mine .delay-bubble { background: #444; color: #fff; }
+.delay-message-mine .delay-bubble::before { left: auto; right: -7px; border-right: 0; border-left: 9px solid #444; }
+.delay-chat-compose { min-height: 96px; padding: 12px 18px; display: flex; flex-direction: column; gap: 10px; background: #fafafa; color: #888; font-size: 18px; }
+.delay-send-decoration { background: #e2e2e2; color: #777; padding: 5px 12px; border-radius: 3px; font-size: 12px; }
+.delay-chat-ready .delay-chat-stage { position: sticky; top: 0; height: 100svh; padding: 4vh 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.delay-chat-ready .delay-chat-window { margin: 0; display: flex; flex-direction: column; height: min(720px, 80svh); }
+.delay-chat-ready .delay-chat-header, .delay-chat-ready .delay-chat-compose { flex-shrink: 0; }
+.delay-chat-ready .delay-chat-viewport { flex: 1; min-height: 0; overflow: hidden; }
+.delay-chat-ready .delay-messages { transition: transform .32s ease-out; }
+.delay-chat-ready .delay-message { opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .25s ease, transform .25s ease; }
+.delay-chat-ready .delay-message.is-visible { opacity: 1; visibility: visible; transform: none; }
+.delay-copy { width: min(640px, 86%); margin: 10vh auto 0; text-align: center; }
+.delay-copy p { margin: 0 0 2.2em; font-size: clamp(17px, 1.5vw, 23px); line-height: 1.85; word-break: keep-all; overflow-wrap: break-word; }
+.delay-copy blockquote { margin: 2.2em 0; font-size: clamp(20px, 1.58vw, 24px); font-weight: 700; line-height: 1.8; word-break: keep-all; }
+.delay-footnote { margin: 5vh 24px 0; text-align: right; font: 14pt/1.5 "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+@media (max-width: 600px) {
+  .delay-chat-header { min-height: 72px; padding-inline: 14px; }
+  .delay-chat-viewport { padding-inline: 12px; }
+  .delay-avatar { width: 32px; height: 32px; border-radius: 10px; }
+  .delay-message { gap: 8px; }
+  .delay-bubble { font-size: 14px; padding: 9px 11px; }
+  .delay-chat-compose { min-height: 94px; padding: 10px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .delay-chat-ready .delay-message, .delay-chat-ready .delay-messages { transition: none; }
+}
+@media print {
+  .delay-chat-story { height: auto !important; }
+  .delay-chat-ready .delay-chat-stage { position: static; height: auto; }
+  .delay-chat-ready .delay-chat-window { height: auto; }
+  .delay-chat-ready .delay-messages { transform: none !important; }
+  .delay-chat-ready .delay-message { opacity: 1; visibility: visible; transform: none; }
+}
+
+.delay-compose-draft { width: 100%; min-height: 1.55em; color: #111; font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; }
+.delay-compose-tools { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+.delay-draft-cursor { display: inline-block; height: 1em; width: 1px; background: #444; margin-left: 2px; vertical-align: -.1em; animation: delay-caret .85s step-end infinite; }
+.delay-draft-cursor[hidden] { display: none; }
+.delay-send-decoration.is-ready { background: #444; color: #fff; }
+.delay-send-decoration.is-sending { background: #222; color: #fff; transform: scale(.92); }
+@keyframes delay-caret { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .delay-draft-cursor { animation: none; } }
+
+.delay-quote-row { display: flex; align-items: flex-start; gap: 18px; width: min(820px, 92vw); margin: 3em 0; margin-left: calc((100% - min(820px, 92vw)) / 2); text-align: left; }
+.delay-quote-left { transform: translateX(-12px); }
+.delay-quote-right { flex-direction: row-reverse; transform: translateX(12px); }
+.delay-quote-profile { flex: 0 0 120px; width: 120px; height: 120px; border-radius: 50%; overflow: hidden; background: #e6e6e6; }
+.delay-quote-profile img { display: block; width: 100%; height: 100%; object-fit: contain; transform: scale(1.35); transform-origin: center 35%; }
+.delay-copy .delay-quote-row blockquote { position: relative; flex: 1; min-width: 0; margin: 0; padding: 22px 25px; border-radius: 14px; background: #ededed; font-size: clamp(17px, 1.35vw, 20px); font-weight: 700; font-synthesis: weight; }
+.delay-quote-row blockquote::before { content: ''; position: absolute; top: 22px; left: -11px; border-top: 0 solid transparent; border-bottom: 14px solid transparent; border-right: 14px solid #ededed; }
+.delay-quote-right blockquote::before { left: auto; right: -11px; border-right: 0; border-left: 14px solid #ededed; }
+@media (max-width: 600px) {
+  .delay-quote-row { width: 100%; gap: 12px; margin-left: 0; transform: none; }
+  .delay-quote-profile { flex-basis: 84px; width: 84px; height: 84px; }
+  .delay-copy .delay-quote-row blockquote { padding: 16px; }
+}
+
+.delay-copy > p { text-align: center; }
+.delay-interview-intro { margin-top: 12vh; }
+.delay-interview-open { display: block; width: min(300px, 66vw); margin: 0 auto 8vh; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.delay-interview-open img { display: block; width: 100%; transition: filter .15s, transform .15s; }
+.delay-interview-open:hover img, .delay-interview-open:focus-visible img { filter: brightness(.65); }
+.delay-interview-open:active img { transform: scale(.96); }
+.delay-interview-open:focus { outline: none; }
+.delay-interview-after[hidden] { display: none; }
+.delay-interview { position: fixed; inset: 0; width: 100%; max-width: none; height: 100svh; max-height: none; margin: 0; padding: 0; border: 0; color: #111; background: transparent; overflow: hidden; }
+.delay-interview::backdrop { background: rgb(0 0 0 / .94); animation: delay-interview-darken .35s ease-out; }
+.delay-interview[open] { animation: delay-interview-appear .35s ease-out; }
+.delay-interview-back { position: absolute; top: 24px; left: 24px; z-index: 2; padding: 9px 12px; color: #fff; border: 1px solid #666; background: #111; font: 16px/1.4 "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; cursor: pointer; }
+.delay-interview-character { position: absolute; top: 5svh; left: 50%; transform: translateX(-50%); width: min(520px, 85vw); height: 65svh; object-fit: contain; }
+.delay-interview[data-speaker="reporter"] .delay-interview-character { filter: brightness(.55); }
+.delay-interview-dialogue { position: absolute; top: 55svh; left: 50%; transform: translateX(-50%); width: min(760px, 88%); padding: 16px 18px; border: 16px solid transparent; border-image: url("assets/dialogue-frame.svg") 16 fill / 16px / 4px; font-family: "AppleGothic", "Dotum", "돋움", sans-serif; cursor: pointer; outline: none; }
+.delay-interview-speaker { position: absolute; top: -47px; left: 4px; margin: 0; padding: 4px 10px; border: 9px solid transparent; border-image: url("assets/dialogue-frame.svg") 16 fill / 9px / 2px; font-size: 18px; font-weight: 700; font-synthesis: weight; line-height: 1.25; }
+.delay-interview[data-speaker="reporter"] .delay-interview-speaker { left: auto; right: 4px; }
+.delay-interview-text { margin: 0; max-height: 26svh; overflow-y: auto; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.8; word-break: keep-all; overflow-wrap: break-word; }
+.delay-interview-next { display: block; margin: 8px 0 0 auto; padding: 6px; background: transparent; border: 0; cursor: pointer; }
+.delay-interview-next .field-next-arrow { margin: 0; }
+@keyframes delay-interview-darken { from { background: rgb(0 0 0 / 0); } }
+@keyframes delay-interview-appear { from { opacity: 0; } }
+@media (max-width: 600px) { .delay-interview-dialogue { padding: 12px; } .delay-interview-back { top: 12px; left: 12px; } }
+@media (prefers-reduced-motion: reduce) { .delay-interview[open], .delay-interview::backdrop { animation: none; } }
+
+.delay-schedule-review { width: min(960px, 92%); margin: 12vh auto 8vh; }
+.delay-schedule-photo { display: block; width: min(800px, 100%); height: auto; margin: 0 auto 36px; }
+.delay-static-review { cursor: default; padding: 32px; gap: 28px; grid-template-columns: 132px minmax(0, 1fr); }
+.delay-static-review .review-avatar { width: 132px; height: 132px; }
+.delay-static-review:hover { border-color: transparent; background: #f1f1f1; }
+.delay-static-review .review-avatar img { display: block; width: 100%; height: 100%; object-fit: contain; transform: translateX(10%) scale(1.3); transform-origin: center 35%; }
+.delay-static-review .review-summary { margin: 7px 0 0; }
+.delay-static-stars { display: block; font-size: 23px; line-height: 1.5; letter-spacing: 2px; }
+@media (max-width: 600px) {
+  .delay-static-review { grid-template-columns: 76px minmax(0, 1fr); padding: 18px; gap: 14px; }
+  .delay-static-review .review-avatar { width: 76px; height: 76px; }
+  .delay-static-review .review-summary { font-size: 16px; }
+}
+
+.delay-review-conclusion { margin-top: 8vh; }

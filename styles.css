@@ -10,10 +10,27 @@ body { margin: 0; }
 .dark { background: #000; color: #fff; }
 .light { background: #fff; color: #111; }
 .gradient {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   height: 110vh;
   height: 110svh;
-  background: linear-gradient(to bottom, #000 0%, #171717 22%, #777 52%, #dedede 80%, #fff 100%);
+  background: linear-gradient(to bottom, #000 0% 4%, #171717 22%, #777 52%, #dedede 80%, #fff 96% 100%);
 }
+.gradient-to-dark {
+  background: linear-gradient(to bottom, #fff 0% 4%, #dedede 22%, #777 52%, #171717 80%, #000 96% 100%);
+}
+.gradient::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: inherit;
+  filter: url(#gradient-point-texture);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0% 2%, #000 6% 94%, transparent 98% 100%);
+  mask-image: linear-gradient(to bottom, transparent 0% 2%, #000 6% 94%, transparent 98% 100%);
+}
+
 .next-screen { height: 100vh; height: 100svh; background: #fff; }
 .stage {
   width: min(100%, 780px);
@@ -141,7 +158,7 @@ body { margin: 0; }
 .report-body p { max-width: 620px; margin: 0 auto; font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.9; word-break: keep-all; text-align: center; }
 .report-body blockquote { margin: 70px 0 0; font-size: clamp(1.5rem, 2.05vw, 2rem); line-height: 1.7; word-break: keep-all; text-align: center; text-wrap: balance; }
 .report-body strong { font-weight: 700; font-synthesis: weight; }
-.next-question { min-height: 85svh; display: grid; place-items: center; padding: 80px 28px; }
+.next-question { min-height: 85svh; display: grid; place-items: center; padding: 80px 28px; background: #000; color: #fff; }
 .next-question h2 { max-width: 1000px; margin: 0; font-size: clamp(1.75rem, 3.3vw, 3.25rem); line-height: 1.6; text-align: center; word-break: keep-all; font-synthesis: weight; }
 .like-animation {
   position: absolute;
