@@ -1,0 +1,29 @@
+.money-intro.structure-intro .structure-subheading { margin:clamp(64px,10vh,110px) 0 24px; font-size:clamp(21px,1.65vw,25px); font-weight:900; }
+.structure-keyword { font-weight:900; background:linear-gradient(transparent 60%,#f2d66b 60%,#f2d66b 92%,transparent 92%); }
+.money-intro.structure-intro > .structure-sharing-quote { margin-bottom:.75em; }
+.structure-network { width:min(880px,92vw); margin:48px 0; margin-left:calc((100% - min(880px,92vw))/2); }
+.structure-network figcaption { font-size:clamp(21px,1.65vw,25px); font-weight:700; margin:0 0 28px; text-align:center; }
+.structure-network svg { display:block; width:100%; height:auto; overflow:visible; }
+.structure-network text { fill:#222; font-family:inherit; text-anchor:middle; font-size:22px; font-weight:700; paint-order:stroke; stroke:#fff; stroke-width:8px; stroke-linejoin:round; }
+.structure-network .network-center-label { font-size:25px; }
+.network-link { stroke:#777; stroke-width:2; fill:none; }
+.network-peer-links { opacity:0; transition:opacity 1.2s .65s; }
+.is-connected .network-peer-links { opacity:.65; }
+.network-peer-links .network-link { stroke:#999; stroke-width:1.4; stroke-dasharray:5 5; }
+.structure-conversation { margin:64px 0 48px; }
+.structure-conversation-characters { display:flex; justify-content:center; gap:9%; align-items:flex-end; }
+.structure-conversation-characters img { width:38%; height:240px; object-fit:contain; transition:filter .25s; }
+.structure-conversation[data-speaking="senior"] .structure-director,
+.structure-conversation[data-speaking="director"] .structure-senior { filter:brightness(.35); }
+.structure-conversation .structure-dialogue { position:relative; left:auto; top:auto; width:100%; transform:none; margin:12px 0 0; min-height:175px; cursor:pointer; }
+.structure-conversation .structure-dialogue-text { margin:0; font:20px/1.8 "AppleGothic","Dotum",sans-serif; word-break:keep-all; }
+.structure-next { display:block; position:relative; margin:12px 0 0 auto; width:40px; height:28px; border:0; padding:0; background:transparent; cursor:pointer; }
+.structure-next .field-next-arrow { position:absolute; right:8px; bottom:6px; }
+.structure-next:disabled { opacity:.4; cursor:default; }
+@media(max-width:600px){
+ .structure-conversation-characters img { height:180px; }
+ .structure-conversation .structure-dialogue-text { font-size:18px; }
+ .structure-network text { font-size:26px; }
+}
+@media(prefers-reduced-motion:reduce){.network-peer-links{transition:none;}.structure-conversation-characters img{transition:none;}}
+@media print{.network-peer-links{opacity:1;}}

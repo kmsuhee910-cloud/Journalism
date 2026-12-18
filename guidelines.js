@@ -55,13 +55,11 @@
 
   function focusDocuments(step) {
     documents.forEach((document, index) => {
-      let scale = 1.12;
-      let x = .5;
-      let y = .5;
-      if (!manualBrowsing) {
-        if (index === 0 && step === 2) { scale = 3; x = .72; y = .452; }
-        if (index === 0 && step === 3) { scale = 2.8; x = .45; y = .769; }
-        if (index === 1 && step === 4) { scale = 2.7; x = .57; y = .277; }
+      let scale = 1, x = .5, y = .5;
+      const row=index===0&&step===2?0:index===0&&step===3?2:index===1&&step===4?1:-1;
+      if(!manualBrowsing&&row>=0){
+        const area=document.summaryRows[row].area;
+        scale=1.12;x=(area[0]+area[2]/2)/1206;y=(area[1]+area[3]/2)/1030;
       }
       // Keep the image inside its own slide; move image and underline together.
       const width = document.clientWidth || carousel.clientWidth * .8;

@@ -10,10 +10,27 @@ body { margin: 0; }
 .dark { background: #000; color: #fff; }
 .light { background: #fff; color: #111; }
 .gradient {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   height: 110vh;
   height: 110svh;
-  background: linear-gradient(to bottom, #000 0%, #171717 22%, #777 52%, #dedede 80%, #fff 100%);
+  background: linear-gradient(to bottom, #000 0% 4%, #171717 22%, #777 52%, #dedede 80%, #fff 96% 100%);
 }
+.gradient-to-dark {
+  background: linear-gradient(to bottom, #fff 0% 4%, #dedede 22%, #777 52%, #171717 80%, #000 96% 100%);
+}
+.gradient::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: inherit;
+  filter: url(#gradient-point-texture);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0% 2%, #000 6% 94%, transparent 98% 100%);
+  mask-image: linear-gradient(to bottom, transparent 0% 2%, #000 6% 94%, transparent 98% 100%);
+}
+
 .next-screen { height: 100vh; height: 100svh; background: #fff; }
 .stage {
   width: min(100%, 780px);
@@ -141,7 +158,7 @@ body { margin: 0; }
 .report-body p { max-width: 620px; margin: 0 auto; font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.9; word-break: keep-all; text-align: center; }
 .report-body blockquote { margin: 70px 0 0; font-size: clamp(1.5rem, 2.05vw, 2rem); line-height: 1.7; word-break: keep-all; text-align: center; text-wrap: balance; }
 .report-body strong { font-weight: 700; font-synthesis: weight; }
-.next-question { min-height: 85svh; display: grid; place-items: center; padding: 80px 28px; }
+.next-question { min-height: 85svh; display: grid; place-items: center; padding: 80px 28px; background: #000; color: #fff; }
 .next-question h2 { max-width: 1000px; margin: 0; font-size: clamp(1.75rem, 3.3vw, 3.25rem); line-height: 1.6; text-align: center; word-break: keep-all; font-synthesis: weight; }
 .like-animation {
   position: absolute;
@@ -204,7 +221,7 @@ body { margin: 0; }
   will-change: transform;
 }
 .guideline-document img { display: block; width: 100%; height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none; }
-.marker {
+.marker:not(.summary-marker) {
   position: absolute;
   height: .75%;
   background: #ffda32;
@@ -282,3 +299,80 @@ body { margin: 0; }
   .guidelines-ready .reactions-intro { opacity: 1 !important; }
   .comment-press { display: none; }
 }
+
+/* The opening copy keeps its original column; only the particle stage spans the screen. */
+.intro-sequence .stage { width:100%; }
+.intro-sequence .dark-copy { width:min(100%, 576px); margin-inline:auto; }
+.intro-title-layer { text-align:center; }
+.intro-title { font-size:149px; font-weight:900; font-synthesis:weight; letter-spacing:-0.02em; line-height:1.15; word-break:keep-all; overflow-wrap:normal; margin:0; }
+.intro-title-particles { display:none; }
+.enhanced .intro-title-layer { position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; }
+.enhanced .intro-title { opacity:0; }
+.enhanced .intro-title-particles { position:absolute; inset:0; display:block; width:100%; height:100%; }
+@media print {
+  .enhanced .intro-title-layer { position:static; display:block; }
+  .enhanced .intro-title { opacity:1 !important; }
+  .enhanced .intro-title-particles { display:none; }
+}
+
+/* Shared, selectable text summaries in the phone and interview documents. */
+.summary-page { font-family:"AppleMyungjo","Batang","바탕","Nanum Myeongjo",serif; font-synthesis:weight; fill:#171717; }
+.summary-kicker { font-size:52px; font-weight:700; fill:#171717; }
+.summary-heading { font-size:62px; font-weight:700; }
+.summary-section { font-size:48px; font-weight:700; letter-spacing:-1px; }
+.summary-number { font-size:34px; font-weight:700; fill:#777; }
+.summary-body { font-size:43px; font-weight:400; letter-spacing:-.8px; }
+.summary-detail { font-size:35px; fill:#555; }
+.summary-footer { font-size:30px; fill:#888; }
+.post-stack { width:min(100%,520px,calc((100svh - 80px) * .75522)); }
+.instagram { aspect-ratio:5026 / 6655; border-radius:clamp(22px,3vw,38px); overflow:hidden; border:0; box-shadow:0 22px 54px -12px #0003,0 6px 18px -6px #0002; }
+.guidelines-carousel { top:10.533%; height:64.598%; }
+.guideline-document { width:100%; height:100%; aspect-ratio:auto; transform:scale(1); }
+.guideline-document > svg { display:block; height:100%; width:100%; }
+.guideline-document .summary-marker { position:static; fill:#ffdb47; opacity:.65; mix-blend-mode:multiply; transform-box:fill-box; transform-origin:left center; }
+.carousel-dots { top:75.4%; height:5.4%; left:28%; width:44%; background:#0c1014; filter:grayscale(1); gap:2px; }
+.carousel-dots button::after { width:5px; height:5px; }
+.like-animation { left:2.825%; top:80.93%; width:6.287%; height:4.207%; background:transparent; z-index:3; overflow:visible; }
+.like-animation svg { position:absolute; inset:0; width:100%; height:100%; fill:#ee3566; opacity:0; }
+ .like-animation::before { content:''; position:absolute; inset:0; background:#0c1014; filter:grayscale(1); }
+.like-animation.is-active .like-button-heart { opacity:1; fill:#ed3057; animation:none; transform:none; z-index:2; }
+.like-animation.is-active .like-burst-heart { animation:heart-stream 1.85s ease-out infinite; animation-delay:var(--heart-delay); }
+@keyframes heart-stream {
+  0% { opacity:0; transform:translate(0,0) scale(.3); }
+  15% { opacity:1; transform:translate(0,-12px) scale(.8); }
+  60% { opacity:.65; }
+  100% { opacity:0; transform:translate(var(--heart-drift),-250px) scale(2.1); }
+}
+.comment-press { left:23.04%; top:80.661%; width:6.208%; height:4.688%; background:#0c1014; filter:grayscale(1); }
+@media(prefers-reduced-motion:reduce) {
+  .like-animation.is-active .like-button-heart { animation:none; transform:none; }
+  .like-animation.is-active .like-burst-heart { animation:none; opacity:0; }
+}
+
+/* The lower half is circularly clipped; the character's head can extend above it. */
+.post-comments .comment-card { grid-template-columns:112px minmax(0,1fr) 30px; align-items:center; border-radius:30px; padding:34px; box-shadow:0 20px 48px -12px #0004,0 7px 18px -7px #0003; }
+.post-comments .comment-avatar { position:relative; width:112px; height:120px; background:transparent; border-radius:0; overflow:visible; }
+.post-comments .comment-avatar > svg { position:absolute; width:100%; height:auto; bottom:0; left:0; overflow:visible; }
+.post-comments { gap:30px; }
+@media(max-width:600px) {
+  .post-comments .comment-card { grid-template-columns:84px minmax(0,1fr) 22px; gap:14px; padding:26px 22px; border-radius:25px; }
+  .post-comments .comment-avatar { width:84px; height:94px; }
+}
+
+/* Shorten only the opening transition before the first guideline section. */
+.intro-sequence + .gradient { height:55vh; height:55svh; }
+
+/* The particles settle into a title below the five crew members. */
+.intro-title { position:absolute; left:50%; top:76%; transform:translate(-50%,-50%); width:94%; font-size:clamp(32px,9vw,149px); line-height:1.15; }
+.intro-title > span { display:block; white-space:nowrap; }
+@media(min-width:761px) {
+  .report-body blockquote { position:relative; left:50%; width:max-content; max-width:none; transform:translateX(-50%); white-space:nowrap; text-wrap:nowrap; }
+}
+@media(max-width:760px) { .report-body blockquote { white-space:normal; text-wrap:balance; } }
+@media print { .intro-title { position:static; transform:none; width:100%; } }
+
+.intro-solid-crew { position:absolute; inset:0; pointer-events:none; }
+.intro-solid-crew > svg { position:absolute; display:block; opacity:0; overflow:hidden; }
+.intro-title-particles { z-index:1; }
+.intro-title { z-index:2; }
+@media print { .intro-solid-crew { display:none; } }
